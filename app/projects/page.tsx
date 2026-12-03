@@ -27,6 +27,7 @@ export default function ProjectsPage() {
               technologies={project.technologies}
               image={project.image}
               githubUrl={project.githubUrl}
+              demoUrl={project.demoUrl}
               darkMode={true}
             />
           ))}

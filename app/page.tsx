@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, Variants } from "framer-motion";
 import { ArrowDown, Mail, MapPin, Phone, Github, Linkedin, Award, BookOpen, Trophy, Terminal } from "lucide-react";
-import projects from "@/data/projects";
+import projects, { Project } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import SkillCard from "@/components/SkillCard";
 import ContactForm from "@/components/ContactForm";
@@ -298,7 +298,7 @@ export default function Home() {
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project: { id: number, title: string, description: string, technologies: string[], image: string, githubUrl?: string }) => (
+            {projects.map((project: Project) => (
               <motion.div key={project.id} variants={fadeInUp}>
                 <ProjectCard
                   title={project.title}
@@ -306,6 +306,7 @@ export default function Home() {
                   technologies={project.technologies}
                   image={project.image}
                   githubUrl={project.githubUrl}
+                  demoUrl={project.demoUrl}
                   darkMode={true}
                 />
               </motion.div>

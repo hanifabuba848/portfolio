@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ExternalLink } from "lucide-react";
 
 interface ProjectCardProps {
   title: string;
@@ -6,14 +7,15 @@ interface ProjectCardProps {
   technologies: string[];
   image: string;
   githubUrl?: string;
+  demoUrl?: string;
   darkMode?: boolean;
 }
 
-export default function ProjectCard({ title, description, technologies, image, githubUrl }: ProjectCardProps) {
+export default function ProjectCard({ title, description, technologies, image, githubUrl, demoUrl }: ProjectCardProps) {
   return (
-    <div className="group relative rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.5)] border border-white/5 transition-all duration-500 bg-gray-900 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(139,92,246,0.2)]">
+    <div className="group relative rounded-2xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.5)] border border-white/5 transition-all duration-500 bg-gray-900 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(139,92,246,0.2)] flex flex-col h-full">
       {/* Image container */}
-      <div className="relative h-60 w-full overflow-hidden">
+      <div className="relative h-60 w-full overflow-hidden shrink-0">
         <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent z-10"></div>
         <Image 
           src={image} 
@@ -25,7 +27,7 @@ export default function ProjectCard({ title, description, technologies, image, g
       </div>
       
       {/* Content */}
-      <div className="relative z-20 p-6 bg-gray-900/90 backdrop-blur-md">
+      <div className="relative z-20 p-6 bg-gray-900/90 backdrop-blur-md flex flex-col flex-1">
         <h2 className="text-2xl font-bold text-white mb-3 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
           {title}
         </h2>
@@ -43,19 +45,32 @@ export default function ProjectCard({ title, description, technologies, image, g
         </div>
 
         {/* Links */}
-        {githubUrl && (
-          <div className="mt-auto pt-4 border-t border-white/10">
-            <a 
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-gray-300 hover:text-white transition-colors"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.02c3.19-.34 6.52-1.58 6.52-7.02 0-1.53-.54-2.86-1.43-3.92.15-.38.63-1.86-.14-3.86 0 0-1.2-.38-3.9 1.45a13.4 13.4 0 0 0-7 0c-2.7-1.83-3.9-1.45-3.9-1.45-.77 2-.29 3.48-.14 3.86-.89 1.06-1.43 2.39-1.43 3.92 0 5.44 3.33 6.68 6.52 7.02a4.8 4.8 0 0 0-1 3.02v4"></path>
-              </svg>
-              View on GitHub
-            </a>
+        {(githubUrl || demoUrl) && (
+          <div className="mt-auto pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+            {githubUrl && (
+              <a 
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.02c3.19-.34 6.52-1.58 6.52-7.02 0-1.53-.54-2.86-1.43-3.92.15-.38.63-1.86-.14-3.86 0 0-1.2-.38-3.9 1.45a13.4 13.4 0 0 0-7 0c-2.7-1.83-3.9-1.45-3.9-1.45-.77 2-.29 3.48-.14 3.86-.89 1.06-1.43 2.39-1.43 3.92 0 5.44 3.33 6.68 6.52 7.02a4.8 4.8 0 0 0-1 3.02v4"></path>
+                </svg>
+                GitHub
+              </a>
+            )}
+            {demoUrl && (
+              <a 
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-600/20 border border-purple-500/40 text-xs font-semibold text-purple-300 hover:bg-purple-600 hover:text-white transition-all"
+              >
+                <ExternalLink size={14} />
+                Live Demo
+              </a>
+            )}
           </div>
         )}
       </div>

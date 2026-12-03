@@ -1,4 +1,14 @@
-const projects = [
+export interface Project {
+  id: number;
+  title: string;
+  description: string;
+  technologies: string[];
+  image: string;
+  githubUrl?: string;
+  demoUrl?: string;
+}
+
+const projects: Project[] = [
   {
     id: 1,
     title: "Car Rental System",
@@ -50,7 +60,8 @@ const projects = [
     description: "A comprehensive application for tracking expenses, managing budgets, and analyzing financial habits.",
     technologies: ["React", "Node.js", "MongoDB"],
     image: "/projects/finance-app.jpg",
-    githubUrl: "https://github.com/hanifabuba848/finance-budgeting-app"
+    githubUrl: "https://github.com/hanifabuba848/finance-budgeting-app",
+    demoUrl: "https://dashing-souffle-a17053.netlify.app"
   }
 ];
 
