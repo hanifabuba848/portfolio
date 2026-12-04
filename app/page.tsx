@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, Variants } from "framer-motion";
-import { ArrowDown, Mail, MapPin, Phone, Github, Linkedin, Award, BookOpen, Trophy, Terminal } from "lucide-react";
+import { ArrowDown, Mail, MapPin, Phone, Github, Linkedin, Award, BookOpen, Trophy, Terminal, Download } from "lucide-react";
 import projects, { Project } from "@/data/projects";
 import ProjectCard from "@/components/ProjectCard";
 import SkillCard from "@/components/SkillCard";
@@ -65,6 +65,14 @@ export default function Home() {
               >
                 <Github size={20} />
                 <span>GitHub</span>
+              </a>
+              <a
+                href="/Hanifa-Ibrahim-Buba-CV.pdf"
+                download="Hanifa-Ibrahim-Buba-CV.pdf"
+                className="px-6 py-4 rounded-full bg-white/5 border border-purple-500/40 text-purple-200 font-semibold hover:bg-purple-600/20 hover:border-purple-400 transition-all duration-300 flex items-center gap-2 transform hover:-translate-y-1"
+              >
+                <Download size={20} />
+                <span>Download CV</span>
               </a>
             </div>
           </motion.div>
