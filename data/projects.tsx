@@ -34,7 +34,8 @@ const projects: Project[] = [
     description: "An online ordering system for a coffee restaurant selling brewed coffee, fresh coffee products, croissants, and more, with a checkout page.",
     technologies: ["HTML", "Css/Tailwind", "Javascript"],
     image: "/projects/coffee-restaurant.jpg",
-    githubUrl: "https://github.com/hanifabuba848/coffee-restaurant"
+    githubUrl: "https://github.com/hanifabuba848/coffee-restaurant",
+    demoUrl: "https://haven-coff.netlify.app"
   },
 
    {
@@ -43,7 +44,8 @@ const projects: Project[] = [
     description: "A website for managing hospital operations.",
     technologies: ["HTML", "Css/Tailwind", "Javascript"],
     image: "/projects/hms.jpg",
-    githubUrl: "https://github.com/hanifabuba848/hospital-management-system"
+    githubUrl: "https://github.com/hanifabuba848/hospital-management-system",
+    demoUrl: "https://hanee-hms.netlify.app"
   },
 
   {
@@ -52,7 +54,8 @@ const projects: Project[] = [
     description: "A modern fitness gym website with workout plans and membership options.",
     technologies: ["HTML", "Css/Tailwind", "Javascript"],
     image: "/projects/fitlife.jpg",
-    githubUrl: "https://github.com/hanifabuba848/fitlife-gym"
+    githubUrl: "https://github.com/hanifabuba848/fitlife-gym",
+    demoUrl: "https://hanee-fitlifegym.netlify.app"
   },
   {
     id: 6,
